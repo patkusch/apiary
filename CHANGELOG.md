@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+- Patched the critical `cross-spawn` command-injection flaw, in the server and in the templates site (one dependency pinned the vulnerable version, so it is now forced to the patched one).
+- Patched `hono`, `@hono/node-server`, `ws` and `fast-xml-parser` in the server; `dompurify`, `react-router`, `zod`, `fast-xml-parser` and Next.js in the web apps.
+- Still open: findings with no published fix, or that need a major-version jump (`extract-zip`, `basic-ftp`, `toml`, some nested `zod`, `glob` and `minimatch` copies).
+
 ## [1.76.0] - 2026-05-10
 
 ### Added
