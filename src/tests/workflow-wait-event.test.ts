@@ -262,9 +262,14 @@ describe("WaitExecutor — event mode end-to-end", () => {
     // Skip the 5s poller — fast-forward by directly calling the resume helper
     // with status='timeout' (the poller would do exactly this once expiresAt
     // passes).
-    await new Promise((r) => setTimeout(r, 1100));
-    const due = getDueWaitStates();
-    expect(due.find((d) => d.id === ws!.id)).toBeDefined();
+    // Wait until the expiry actually passes rather than sleeping a fixed 1.1s:
+    // that left only 100ms of slack and failed on a busy CI machine.
+    let due: unknown;
+    for (const deadline = Date.now() + 3500; !due && Date.now() < deadline; ) {
+      await new Promise((r) => setTimeout(r, 100));
+      due = getDueWaitStates().find((d) => d.id === ws!.id);
+    }
+    expect(due).toBeDefined();
 
     await resumeWaitState(ws!.id, "timeout", undefined, registry);
 
