@@ -126,6 +126,7 @@
     "zod-to-json-schema": "^3.25.1"
   },
   "overrides": {
-    "axios": "^1.20.0"
+    "axios": "^1.20.0",
+    "cross-spawn": "^7.1.1"
   }
 }
